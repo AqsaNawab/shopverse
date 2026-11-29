@@ -39,7 +39,7 @@ Built with Node.js, Express, MySQL and plain HTML/CSS/JavaScript.
 ![Order items table](screenshots/order-items-table.png)
 
 ## Run it
-
+To let others on the same Wi-Fi try it,
 Others on your Wi-Fi can open: http://192.168.56.1:3000
 Others on your Wi-Fi can open: http://192.168.100.10:3000
 
@@ -62,6 +62,31 @@ The server creates the `shopverse` database, the tables and 5 sample products th
 - **Cart:** saved in the `cart_items` table, so it survives logout and refresh.
 - **Checkout:** the server starts a payment session, the user pays, and the server then confirms the payment before touching inventory.
 - **Inventory:** after a successful payment, one database transaction reduces stock, creates the order and its items, and empties the cart. Each order is tied to a unique payment session id, so refreshing the confirmation page cannot deduct stock twice.
+
+## Features
+
+- Register and log in with hashed passwords and JWT sessions
+- Product catalogue with photos and live stock counts
+- Cart saved in the database, so it survives logout
+- Payment sandbox, with Stripe test mode when a key is set
+- Stock reduced and order saved after a successful payment
+
+## API
+
+| Method | Path | Login needed | What it does |
+|---|---|---|---|
+| POST | /api/register | No | Create an account |
+| POST | /api/login | No | Log in and get a token |
+| GET | /api/products | No | List products |
+| GET | /api/cart | Yes | View your cart |
+| POST | /api/cart | Yes | Add an item |
+| DELETE | /api/cart/:productId | Yes | Remove an item |
+| POST | /api/checkout | Yes | Start a payment |
+| POST | /api/checkout/confirm | Yes | Confirm payment and update stock |
+
+## Author
+
+Aqsa Nawab · [LinkedIn](your-linkedin-link) · [GitHub](https://github.com/AqsaNawab)
 
 ## Payment
 
