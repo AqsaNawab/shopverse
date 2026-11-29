@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopverse · Desk gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7f8fb; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#4338ca; --brand-dark:#312e81; --sun:#ffd23f; --danger:#dc2626; --tile:#f1f2f7; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:'Sora', system-ui, 'Segoe UI', sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  button, input { font:inherit; }
+  button { cursor:pointer; border:0; border-radius:10px; padding:10px 16px; background:var(--brand); color:#fff; font-weight:600; transition:background .15s, transform .1s; }
+  button:hover { background:var(--brand-dark); }
+  button:active { transform:scale(.97); }
+  button:disabled { background:#cbd5e1; cursor:not-allowed; }
+  button.ghost { background:#fff; color:var(--ink); border:1.5px solid var(--line); }
+  button.ghost:hover { background:#f1f5f9; }
+  button.link { background:none; color:var(--danger); padding:2px 6px; font-size:.78rem; }
+  button.link:hover { background:#fee2e2; }
+  button:focus-visible, input:focus-visible { outline:3px solid #a5b4fc; outline-offset:2px; }
+  .hidden { display:none !important; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; height:68px; }
+  .logo { font-weight:800; font-size:1.4rem; letter-spacing:-.5px; }
+  .logo span { color:var(--brand); }
+  nav { display:flex; gap:10px; align-items:center; }
+  #who { color:var(--muted); font-size:.82rem; margin-right:4px; }
+  #cartBtn .count { background:var(--sun); color:var(--ink); border-radius:999px; padding:1px 8px; margin-left:6px; font-size:.78rem; font-weight:800; }
+
+  .hero { background:var(--brand); color:#fff; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; right:-80px; top:-100px; width:320px; height:320px; border-radius:50%; background:var(--sun); }
+  .hero .wrap { position:relative; padding-top:56px; padding-bottom:60px; }
+  .hero h1 { margin:0 0 12px; font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.05; letter-spacing:-1.5px; font-weight:800; max-width:13ch; }
+  .hero p { margin:0 0 22px; max-width:48ch; color:#e0e7ff; }
+  .hero a { display:inline-block; background:#fff; color:var(--brand-dark); font-weight:700; padding:12px 22px; border-radius:10px; text-decoration:none; }
+  .hero a:hover { background:var(--sun); }
+
+  .perks { background:#fff; border-bottom:1px solid var(--line); }
+  .perks .wrap { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; padding-top:16px; padding-bottom:16px; }
+  .perk { font-size:.85rem; color:var(--muted); } .perk b { display:block; color:var(--ink); font-size:.92rem; }
+  @media (max-width:700px) { .perks .wrap { grid-template-columns:1fr; gap:8px; } }
+
+  main { padding:44px 0 64px; }
+  .head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:20px; }
+  .head h2 { margin:0; font-size:1.6rem; letter-spacing:-.5px; }
+  .head span { color:var(--muted); font-size:.88rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s; }
+  .card:hover { box-shadow:0 12px 30px rgba(15,23,42,.1); transform:translateY(-3px); }
+  .thumb { position:relative; aspect-ratio:1/1; background:var(--tile); display:grid; place-items:center; overflow:hidden; }
+  .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+  .thumb span { display:none; font-size:3.6rem; }
+  .thumb.empty span { display:block; }
+  .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:2px; flex:1; }
+  .body h3 { margin:0; font-size:1rem; }
+  .body p { margin:0; color:var(--muted); font-size:.82rem; }
+  .meta { display:flex; justify-content:space-between; align-items:center; margin:10px 0 14px; }
+  .price { font-weight:800; font-size:1.2rem; }
+  .stock { font-size:.74rem; font-weight:600; padding:3px 9px; border-radius:999px; background:#dcfce7; color:#166534; }
+  .stock.low { background:#fee2e2; color:#991b1b; }
+  .body button { margin-top:auto; width:100%; }
+
+  .overlay { position:fixed; inset:0; background:rgba(15,23,42,.45); opacity:0; pointer-events:none; transition:opacity .25s; z-index:30; }
+  .overlay.show { opacity:1; pointer-events:auto; }
+  #drawer { position:fixed; top:0; right:0; height:100%; width:min(400px, 100%); background:#fff; z-index:40; transform:translateX(100%); transition:transform .3s; display:flex; flex-direction:column; }
+  #drawer.open { transform:none; box-shadow:-10px 0 30px rgba(15,23,42,.15); }
+  .dhead { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid var(--line); }
+  .dhead h2 { margin:0; font-size:1.2rem; }
+  #cartItems { flex:1; overflow:auto; padding:6px 22px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+  .row small { color:var(--muted); display:block; }
+  .empty { color:var(--muted); font-size:.9rem; padding:24px 0; }
+  .dfoot { padding:18px 22px; border-top:1px solid var(--line); }
+  .total { display:flex; justify-content:space-between; font-weight:800; font-size:1.15rem; margin-bottom:12px; }
+  .dfoot button { width:100%; padding:13px; }
+
+  dialog { border:0; border-radius:18px; padding:28px; width:min(400px, 92vw); box-shadow:0 24px 60px rgba(15,23,42,.3); }
+  dialog::backdrop { background:rgba(15,23,42,.5); }
+  dialog h2 { margin:0 0 4px; font-size:1.3rem; } dialog .sub { margin:0 0 16px; color:var(--muted); font-size:.88rem; }
+  .tabs { display:flex; gap:6px; background:#eef0f6; padding:4px; border-radius:12px; margin-bottom:14px; }
+  .tabs button { flex:1; background:transparent; color:var(--muted); padding:8px; }
+  .tabs button.active { background:#fff; color:var(--brand-dark); box-shadow:0 1px 4px rgba(0,0,0,.1); }
+  input { width:100%; padding:12px; border:1.5px solid var(--line); border-radius:10px; margin-bottom:10px; }
+  #authSubmit { width:100%; padding:12px; }
+  .msg { font-size:.82rem; margin-top:10px; color:var(--danger); min-height:1.2em; }
+
+  #toast { position:fixed; left:50%; bottom:28px; transform:translate(-50%, 90px); background:var(--ink); color:#fff; padding:11px 20px; border-radius:999px; font-size:.88rem; font-weight:600; transition:transform .25s; z-index:60; }
+  #toast.show { transform:translate(-50%, 0); }
+  footer { background:#fff; border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:.82rem; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">Shop<span>verse</span></div>
+    <nav>
+      <span id="who"></span>
+      <button id="loginBtn" class="ghost">Log in</button>
+      <button id="logoutBtn" class="ghost hidden">Log out</button>
+      <button id="cartBtn">Cart<span class="count" id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Gear for your desk</h1>
+    <p>Headphones, keyboards and bags for people who build things. Checkout runs in test mode, so no real money is ever charged.</p>
+    <a href="#shop">Shop now</a>
+  </div>
+</section>
+
+<section class="perks">
+  <div class="wrap">
+    <div class="perk"><b>Secure login</b>JWT sessions and hashed passwords</div>
+    <div class="perk"><b>Saved cart</b>Your cart stays after you log out</div>
+    <div class="perk"><b>Live stock</b>Inventory updates after every order</div>
+  </div>
+</section>
+
+<main id="shop">
+  <div class="wrap">
+    <div class="head"><h2>All products</h2><span id="prodCount"></span></div>
+    <div id="products" class="grid"></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>Shopverse · Full Stack mini project</span><span>Node.js · Express · MySQL</span></div></footer>
+
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" aria-label="Shopping cart">
+  <div class="dhead"><h2>Your cart</h2><button id="closeCart" class="ghost">Close</button></div>
+  <div id="cartItems"></div>
+  <div class="dfoot">
+    <div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button id="checkoutBtn">Pay now</button>
+    <div id="cartMsg" class="msg"></div>
+  </div>
+</aside>
+
+<dialog id="authDialog">
+  <h2 id="authTitle">Welcome back</h2>
+  <p class="sub">Log in to save your cart and check out.</p>
+  <div class="tabs">
+    <button id="tabLogin" class="active">Log in</button>
+    <button id="tabRegister">Register</button>
+  </div>
+  <input id="email" type="email" placeholder="Email" autocomplete="email">
+  <input id="password" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+  <button id="authSubmit">Log in</button>
+  <div id="authMsg" class="msg"></div>
+  <button id="authClose" class="ghost" style="width:100%;margin-top:6px">Cancel</button>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS = { 'Wireless Headphones':'🎧', 'Mechanical Keyboard':'⌨️', 'Laptop Backpack':'🎒', 'USB-C Hub':'🔌', 'Desk Lamp':'💡' };
+let mode = 'login';
+
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+async function api(path, method = 'GET', body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = localStorage.getItem('token');
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && token) logout();
+  if (!res.ok) throw new Error(data.error || 'Something went wrong');
+  return data;
+}
+
+function setMode(m) {
+  mode = m;
+  $('tabLogin').classList.toggle('active', m === 'login');
+  $('tabRegister').classList.toggle('active', m === 'register');
+  $('authSubmit').textContent = m === 'login' ? 'Log in' : 'Create account';
+  $('authTitle').textContent = m === 'login' ? 'Welcome back' : 'Create your account';
+  $('authMsg').textContent = '';
+}
+function openAuth(m = 'login', note) { setMode(m); if (note) $('authMsg').textContent = note; $('authDialog').showModal(); $('email').focus(); }
+$('loginBtn').onclick = () => openAuth('login');
+$('tabLogin').onclick = () => setMode('login');
+$('tabRegister').onclick = () => setMode('register');
+$('authClose').onclick = () => $('authDialog').close();
+
+$('authSubmit').onclick = async () => {
+  try {
+    const data = await api('/api/' + mode, 'POST', { email: $('email').value.trim(), password: $('password').value });
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('email', data.email);
+    $('password').value = '';
+    $('authDialog').close();
+    toast(mode === 'login' ? 'Welcome back' : 'Account created');
+    refreshUI();
+  } catch (e) { $('authMsg').textContent = e.message; }
+};
+$('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('authSubmit').click(); });
+
+function logout() {
+  localStorage.removeItem('token'); localStorage.removeItem('email');
+  closeCart(); refreshUI();
+}
+$('logoutBtn').onclick = logout;
+
+async function loadProducts() {
+  const products = await api('/api/products');
+  $('prodCount').textContent = products.length + ' items';
+  $('products').innerHTML = products.map((p) => {
+    const low = p.stock > 0 && p.stock <= 5;
+    return `
+    <article class="card">
+      <div class="thumb ${p.image ? '' : 'empty'}">
+        ${p.image ? `<img src="/images/${encodeURI(p.image)}" alt="${esc(p.name)}" onerror="this.parentNode.classList.add('empty');this.remove()">` : ''}
+        <span aria-hidden="true">${ICONS[p.name] || '🛍️'}</span>
+      </div>
+      <div class="body">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description || '')}</p>
+        <div class="meta">
+          <span class="price">$${Number(p.price).toFixed(2)}</span>
+          <span class="stock ${low || p.stock < 1 ? 'low' : ''}">${p.stock > 0 ? p.stock + ' in stock' : 'Sold out'}</span>
+        </div>
+        <button data-add="${p.id}" ${p.stock < 1 ? 'disabled' : ''}>Add to cart</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+$('products').addEventListener('click', async (e) => {
+  const id = e.target.dataset.add;
+  if (!id) return;
+  if (!localStorage.getItem('token')) { openAuth('login', 'Log in or register to add items to your cart'); return; }
+  try { await api('/api/cart', 'POST', { product_id: id, qty: 1 }); toast('Added to cart'); loadCart(); }
+  catch (err) { toast(err.message); }
+});
+
+function openCart() {
+  if (!localStorage.getItem('token')) { openAuth('login', 'Log in to see your cart'); return; }
+  $('drawer').classList.add('open'); $('overlay').classList.add('show'); loadCart();
+}
+function closeCart() { $('drawer').classList.remove('open'); $('overlay').classList.remove('show'); }
+$('cartBtn').onclick = openCart;
+$('closeCart').onclick = closeCart;
+$('overlay').onclick = closeCart;
+
+async function loadCart() {
+  const items = await api('/api/cart');
+  let total = 0, count = 0;
+  $('cartItems').innerHTML = items.length ? items.map((i) => {
+    const line = Number(i.price) * i.qty; total += line; count += i.qty;
+    return `<div class="row"><div><b>${esc(i.name)}</b><small>$${Number(i.price).toFixed(2)} × ${i.qty}</small></div>
+      <div><b>$${line.toFixed(2)}</b> <button class="link" data-remove="${i.id}">Remove</button></div></div>`;
+  }).join('') : '<p class="empty">Your cart is empty. Add a product to get started.</p>';
+  $('cartTotal').textContent = '$' + total.toFixed(2);
+  $('cartCount').textContent = count;
+  $('checkoutBtn').disabled = !items.length;
+}
+
+$('cartItems').addEventListener('click', async (e) => {
+  const id = e.target.dataset.remove;
+  if (!id) return;
+  await api('/api/cart/' + id, 'DELETE'); loadCart();
+});
+
+$('checkoutBtn').onclick = async () => {
+  $('cartMsg').textContent = '';
+  try { const { url } = await api('/api/checkout', 'POST'); location.href = url; }
+  catch (e) { $('cartMsg').textContent = e.message; }
+};
+
+function refreshUI() {
+  const loggedIn = !!localStorage.getItem('token');
+  $('loginBtn').classList.toggle('hidden', loggedIn);
+  $('logoutBtn').classList.toggle('hidden', !loggedIn);
+  $('who').textContent = loggedIn ? localStorage.getItem('email') : '';
+  if (!loggedIn) $('cartCount').textContent = '0';
+  loadProducts();
+  if (loggedIn) loadCart();
+}
+refreshUI();
+</script>
+</body>
+</html>
