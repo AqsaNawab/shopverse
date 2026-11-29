@@ -12,6 +12,7 @@ const stripe = useStripe ? require('stripe')(process.env.STRIPE_SECRET_KEY) : nu
 const mockSessions = {};
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {

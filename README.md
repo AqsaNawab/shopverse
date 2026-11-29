@@ -40,6 +40,9 @@ Built with Node.js, Express, MySQL and plain HTML/CSS/JavaScript.
 
 ## Run it
 
+Others on your Wi-Fi can open: http://192.168.56.1:3000
+Others on your Wi-Fi can open: http://192.168.100.10:3000
+
 1. Start MySQL in XAMPP.
 2. Copy `.env.example` to `.env` and fill it in.
 3. Run:
